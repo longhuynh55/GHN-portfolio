@@ -1,0 +1,80 @@
+# Hub routing config cho TP.HCM
+#
+# Tu 2025, TP.HCM khong con tang quan/huyen. Hub routing du dua tren
+# "operational zone" — nhom phuong/xa co dac diem dia ly tuong dong.
+# Zone name giu gan ten quan/huyen cu de de lien ket lich su.
+#
+# Neu seller va customer cung delivery hub (cung zone hoac cung hub phuc vu),
+# shipment bo qua sort hub, di thang tu delivery hub pickup sang delivery hub giao.
+# Tuc la: pickup_hub_id == delivery_hub_id thi khong di qua sort hub.
+same_hub_skip_sort: true
+
+pickup_hub_by_seller_zone:
+  District 1: HUB-DEL-01
+  District 3: HUB-DEL-01
+  District 5: HUB-DEL-02
+  District 10: HUB-DEL-02
+  Binh Thanh: HUB-DEL-03
+  Phu Nhuan: HUB-DEL-03
+  Go Vap: HUB-DEL-04
+  Tan Binh: HUB-DEL-04
+  Thu Duc: HUB-DEL-05
+  Binh Tan: HUB-DEL-06
+  District 12: HUB-DEL-07
+  Nha Be: HUB-DEL-08
+  Hoc Mon: HUB-DEL-09
+  Cu Chi: HUB-DEL-10
+
+delivery_hub_by_delivery_zone:
+  District 1: HUB-DEL-01
+  District 3: HUB-DEL-01
+  District 5: HUB-DEL-02
+  District 10: HUB-DEL-02
+  Binh Thanh: HUB-DEL-03
+  Phu Nhuan: HUB-DEL-03
+  Go Vap: HUB-DEL-04
+  Tan Binh: HUB-DEL-04
+  Thu Duc: HUB-DEL-05
+  Binh Tan: HUB-DEL-06
+  District 12: HUB-DEL-07
+  Nha Be: HUB-DEL-08
+  Hoc Mon: HUB-DEL-09
+  Cu Chi: HUB-DEL-10
+
+sort_hub_by_delivery_hub:
+  HUB-DEL-01: HUB-SORT-01
+  HUB-DEL-02: HUB-SORT-01
+  HUB-DEL-03: HUB-SORT-01
+  HUB-DEL-04: HUB-SORT-01
+  HUB-DEL-05: HUB-SORT-02
+  HUB-DEL-06: HUB-SORT-02
+  HUB-DEL-07: HUB-SORT-02
+  HUB-DEL-08: HUB-SORT-02
+  HUB-DEL-09: HUB-SORT-02
+  HUB-DEL-10: HUB-SORT-02
+
+zones_served_by_delivery_hub:
+  HUB-DEL-01:
+    - District 1
+    - District 3
+  HUB-DEL-02:
+    - District 5
+    - District 10
+  HUB-DEL-03:
+    - Binh Thanh
+    - Phu Nhuan
+  HUB-DEL-04:
+    - Go Vap
+    - Tan Binh
+  HUB-DEL-05:
+    - Thu Duc
+  HUB-DEL-06:
+    - Binh Tan
+  HUB-DEL-07:
+    - District 12
+  HUB-DEL-08:
+    - Nha Be
+  HUB-DEL-09:
+    - Hoc Mon
+  HUB-DEL-10:
+    - Cu Chi

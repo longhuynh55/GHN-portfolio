@@ -1,0 +1,33 @@
+seed: 20260417
+
+date_range:
+  start_date: "2026-01-01"
+  num_days: 90
+
+scale:
+  orders: 100000
+  delivery_hubs: 10
+  sort_hubs: 2
+  drivers: 250
+  sellers: 30
+
+mix:
+  cod_share_min: 0.65
+  cod_share_max: 0.80
+  duplicate_event_rate_min: 0.005
+  duplicate_event_rate_max: 0.020
+  missing_event_rate_min: 0.010
+  missing_event_rate_max: 0.030
+  delayed_ingestion_rate_min: 0.010
+  delayed_ingestion_rate_max: 0.020
+
+outputs:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  export_dir: "data/export"
+
+features:
+  enable_dirty_data: true
+  enable_weather_effects: true
+  enable_sale_day_effects: true
+  enable_address_difficulty: true

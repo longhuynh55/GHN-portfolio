@@ -1,0 +1,32 @@
+# Ruff config — linter + formatter cho pipeline
+# Docs: https://docs.astral.sh/ruff/
+
+# Line length matching Python convention
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "TCH",  # flake8-type-checking
+    "RUF",  # ruff-specific
+]
+
+ignore = [
+    "E501",   # line too long — formatter handles this
+    "SIM108", # ternary operator — sometimes if/else is clearer
+]
+
+[lint.isort]
+known-first-party = ["src"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
